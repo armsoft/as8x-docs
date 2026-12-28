@@ -5,6 +5,7 @@ sublinks:
 - { title: "CreateClientFromEkeng", ref: createclientfromekeng }
 - { title: "CreateJuridicalClientByFullData", ref: createjuridicalclientbyfulldata }
 - { title: "CreatePhysicalClientByFullData", ref: createphysicalclientbyfulldata }
+- { title: "GetClientStateInfo", ref: getclientstateinfo }
 - { title: "GetJuridicalClientData", ref: getjuridicalclientdata }
 - { title: "GetPhysicalClientData", ref: getphysicalclientdata }
 - { title: "UpdateJuridicalClientData", ref: updatejuridicalclientdata }
@@ -18,6 +19,7 @@ sublinks:
   - [CreateClientFromEkeng](#createclientfromekeng)
   - [CreateJuridicalClientByFullData](#createjuridicalclientbyfulldata)    
   - [CreatePhysicalClientByFullData](#createphysicalclientbyfulldata)
+  - [GetClientStateInfo](#getclientstateinfo)
   - [GetJuridicalClientData](#getjuridicalclientdata)
   - [GetPhysicalClientData](#getphysicalclientdata)
   - [UpdateJuridicalClientData](#updatejuridicalclientdata)
@@ -86,6 +88,28 @@ public Task<CreateClientResponse> CreatePhysicalClientByFullData(
 **Օրինակ**
 
 Տե՛ս օգտագործման [օրինակը](../examples/ClientsRoutes.md#օրինակ-3)։
+
+### GetClientStateInfo
+
+```c#
+public Task<GetClientStateInfoResponse> GetClientStateInfo(GetClientStateInfoRequest request)
+```
+
+Վերադարձնում է հաճախորդի վիճակը՝ ըստ հաճախորդի կոդի կամ ունիկալ համարի։
+
+**Պարամետրեր**
+
+* `request` -  [GetClientStateInfoRequest](../types/GetClientStateInfoRequest.md)  
+   Փնտրվող հաճախորդի տվյալներ։
+  
+**Վերադարձվող արժեք**
+
+* `response` -  [GetClientStateInfoResponse](../types/GetClientStateInfoResponse.md)  
+   Հաճախորդի վերադարձվող տվյալներ։
+
+**Օրինակ**
+
+Տե՛ս օգտագործման [օրինակը](../examples/ClientsRoutes.md#օրինակ-8)։
 
 ### GetJuridicalClientData
 
