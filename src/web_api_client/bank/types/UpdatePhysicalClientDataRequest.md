@@ -75,6 +75,15 @@ public class UpdatePhysicalClientDataRequest
 
     /// <summary> Նոր պատասխանատուների ցուցակ (RESP աղյուսակ) </summary>
     public List<ResponsiblePersonRow> NewResponsiblePersons { get; set; } = null;
+    
+    /// <summary> Սև ցուցակի ստուգման ռեժիմ </summary>
+    public BlackListCheckModes BlackListCheckMode { get; set; } = BlackListCheckModes.CheckAndForbid;
+
+    /// <summary>
+    /// true - փոփոխությունները հաստատվում են անմիջապես (առանց 100-400 վիճակների), անհրաժեշտության դեպքում գնում է միայն սև ցուցակի հաստատման,
+    /// false - փոփոխությունները ուղարկվում են հաստատման (100-400 վիճակներ)
+    /// </summary>
+    public bool StoreInFinalState { get; set; } = true;
 }
 ```
 
@@ -85,3 +94,4 @@ public class UpdatePhysicalClientDataRequest
 * [OuterPayScaleRow](../types/OuterPayScaleRow.md) դասի նկարագիր
 * [ResponsiblePersonRow](../types/ResponsiblePersonRow.md) դասի նկարագիր
 * [CliRatesRow](../types/CliRatesRow.md) դասի նկարագիր
+* [BlackListCheckModes](../types/BlackListCheckModes.md) enum-ի նկարագիր
