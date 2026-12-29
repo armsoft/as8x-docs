@@ -141,6 +141,15 @@ public class CreateJuridicalClientByFullDataRequest
 
     /// <summary> Պատասխանատուների ցուցակ (RESP աղյուսակ)</summary>
     public List<ResponsiblePersonRow> ResponsiblePersons { get; set; }
+    
+    /// <summary> Սև ցուցակի ստուգման ռեժիմ </summary>
+    public BlackListCheckModes BlackListCheckMode { get; set; } = BlackListCheckModes.CheckAndForbid;
+
+    /// <summary>
+    /// true - նոր հաճախորդը հաստատվում է անմիջապես (առանց 100-400 վիճակների),
+    /// false - նոր հաճախորդը ուղարկվում է հաստատման (100-400 վիճակներ)
+    /// </summary>
+    public bool StoreInFinalState { get; set; } = false;
 }
 ```
 
@@ -150,3 +159,4 @@ public class CreateJuridicalClientByFullDataRequest
 * [OuterPayScaleRow](../types/OuterPayScaleRow.md) դասի նկարագիր
 * [ResponsiblePersonRow](../types/ResponsiblePersonRow.md) դասի նկարագիր
 * [CliRatesRow](../types/CliRatesRow.md) դասի նկարագիր
+* [BlackListCheckModes](../types/BlackListCheckModes.md) enum-ի նկարագիր

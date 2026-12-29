@@ -9,6 +9,7 @@ sublinks:
 - { title: "Օրինակ UpdateJuridicalClientData", ref: օրինակ-5 }
 - { title: "Օրինակ GetPhysicalClientData", ref: օրինակ-6 }
 - { title: "Օրինակ GetJuridicalClientData", ref: օրինակ-7 }
+- { title: "Օրինակ GetClientStateInfo", ref: օրինակ-8 }
 ---
 
 ## Բովանդակություն
@@ -18,7 +19,7 @@ sublinks:
 - [UpdatePhysicalClientData-ի օգտագործման օրինակ](#օրինակ-4)
 - [UpdateJuridicalClientData-ի օգտագործման օրինակ](#օրինակ-5)
 - [GetPhysicalClientData-ի օգտագործման օրինակ](#օրինակ-6)
-- [GetJuridicalClientData-ի օգտագործման օրինակ](#օրինակ-7)
+- [GetClientStateInfo-ի օգտագործման օրինակ](#օրինակ-8)
 
 ## Օրինակ 1
 
@@ -90,6 +91,7 @@ private static async Task CreateClient(BankApiClient apiClient)
             SSNNumber = "1234567891", // սոց. քարտի համար
             SSNDate = new DateTime(2020, 11, 15), // սոց. քարտ-ի տրման ամսաթիվ
             SSNType = "2", // սոց. քարտի տիպ
+            BlackListCheckMode = BlackListCheckModes.CheckAndSendToBLVerification // Սև ցուցակի ստուգման ռեժիմ
         });
 
         
@@ -183,6 +185,7 @@ private static async Task UpdateClient(BankApiClient apiClient)
             FillCurrentAddressAsReg = true, // true - Փաստացի հասցեն լրացվում է Գրանցման հասցեի նման
             UpdateFromEkeng = true, // հաճախորդի վրա դրվում է "Տվյալների թարմացում ԷԿԵՆԳ-ից" նշիչը
             OtherFieldValues = new() { { "UDRWCOUNT", "555" } },
+            BlackListCheckMode = BlackListCheckModes.CheckAndSendToBLVerification, // Սև ցուցակի ստուգման ռեժիմ
             // հաճախորդի անձնագրի տվյալներ
             Passport = new()
             {
@@ -193,6 +196,8 @@ private static async Task UpdateClient(BankApiClient apiClient)
                 DateExpire = new DateTime(2030, 11, 15), // վավեր է մինչև
             }
         });
+
+        Console.WriteLine(res.IsFinalState);  //խմբագրված հաճախորդը վերջնական վիճակում է
     }
     catch (ApiException ex)
     {
@@ -235,6 +240,8 @@ private static async Task UpdateClient(BankApiClient apiClient)
                 StreetEng = "Charents" // փողոց անգլերեն
             }
         });
+        
+        Console.WriteLine(res.IsFinalState);  //խմբագրված հաճախորդը վերջնական վիճակում է
     }
     catch (ApiException ex)
     {
@@ -302,6 +309,34 @@ private static async Task GetJuridicalClientData(BankApiClient apiClient)
         Console.WriteLine(res.NameEng);  // հաճախորդի անգլերեն անվանումը
         Console.WriteLine(res.RelatedWithBank);  // հաճախորդի բանկի հետ կապակցվածությունը
         Console.WriteLine(res.Resident);  // հաճախորդի ռեզիդենտությունը
+    }
+    catch (ApiException ex)
+    {
+        // մեթոդի կանչի ընթացքում սխալի առաջացման դեպքում տպում է սխալի մանրամասները
+        Console.WriteLine(ex.Code); // սխալի կոդ
+        Console.WriteLine(ex.Message); // սխալի հաղորդագրություն
+        Console.WriteLine(ex.StatusCode); // սխալի վիճակի կոդ
+    }
+}
+```
+## Օրինակ 8
+
+Հաճախորդի վիճակի ստացման օրինակ։
+
+```c#
+private static async Task GetClientStateInfo(BankApiClient apiClient)
+{
+    try
+    {
+        // վերադարձնում է հաճախորդի վիճակը
+        var res = await apiClient.Clients.GetClientStateInfo(new()
+        {
+            ClientCode = "00000001", // հաճախորդի կոդ
+        });
+
+        Console.WriteLine(res.ClientCode);  // տպում է հաճախորդի կոդը
+        Console.WriteLine(res.ClientState);  // հաճախորդի վիճակ
+        Console.WriteLine(res.VerificationLevel);  // հաստատողի համար, եթե ClientState.Verification է
     }
     catch (ApiException ex)
     {
