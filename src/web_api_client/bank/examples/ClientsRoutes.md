@@ -196,6 +196,8 @@ private static async Task UpdateClient(BankApiClient apiClient)
                 DateExpire = new DateTime(2030, 11, 15), // վավեր է մինչև
             }
         });
+
+        Console.WriteLine(res.IsFinalState);  //խմբագրված հաճախորդը վերջնական վիճակում է
     }
     catch (ApiException ex)
     {
@@ -238,6 +240,8 @@ private static async Task UpdateClient(BankApiClient apiClient)
                 StreetEng = "Charents" // փողոց անգլերեն
             }
         });
+        
+        Console.WriteLine(res.IsFinalState);  //խմբագրված հաճախորդը վերջնական վիճակում է
     }
     catch (ApiException ex)
     {
